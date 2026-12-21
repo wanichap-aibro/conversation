@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>SmartMathPro | Conversation Simulator</title>
+<style>
+:root{--sky:#39bdff;--deep:#06476b;--ink:#162b3b;--muted:#637586;--cream:#fffbe8;--line:#dcebf5;--ok:#187650;--bad:#b94355;--bg:#eef9ff}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}button{font:inherit;cursor:pointer}button:disabled{cursor:not-allowed;opacity:.55}
+.app{max-width:860px;margin:24px auto;background:#f4fbff;border-radius:22px;overflow:hidden;border:1px solid #d0e9f9;box-shadow:0 18px 46px #0b63921b}
+.hero{background:linear-gradient(125deg,#2cbeff,#67d0ff 68%,#b3eaff);padding:25px 30px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;right:-30px;top:-65px;width:210px;height:210px;background:#ffe76d;border-radius:50%;opacity:.56}.hero>*{position:relative;z-index:1}.eyebrow{font-size:12px;letter-spacing:1.4px;font-weight:850;color:#06476b}h1{font-size:clamp(25px,4vw,36px);line-height:1.18;margin:9px 0;color:#043e62}.subtitle{max-width:600px;color:#124664;line-height:1.5;margin:0}.main{padding:22px 28px 30px}.toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:17px}.tabs{display:flex;gap:7px;background:#e1f1fa;padding:5px;border-radius:14px}.tab{border:0;background:transparent;color:#37627a;padding:10px 16px;border-radius:10px;font-weight:750}.tab.active{background:#fff;box-shadow:0 2px 8px #12547a17;color:var(--deep)}.best{font-size:13px;color:#47677a}.best b{color:#075384}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}.scene{display:flex;align-items:center;gap:14px;padding:17px 20px;border-bottom:1px solid var(--line)}.avatar{width:48px;height:48px;background:#def3ff;border-radius:14px;display:grid;place-items:center;font-size:27px}.scene h2{margin:0;font-size:17px}.scene small{color:var(--muted);font-size:12px}.scene-right{margin-left:auto;font-size:12px;text-align:right;color:#517388}.track{height:7px;background:#eaf4fa}.fill{height:100%;width:0;background:linear-gradient(90deg,#09b9f5,#00c6a8);transition:width .25s}
+.chat{background:radial-gradient(circle at 12px 12px,#d4edf9 1.3px,transparent 1.5px) 0 0/24px 24px,#f7fcff;padding:20px;min-height:195px;max-height:360px;overflow:auto}.message{display:flex;gap:10px;margin-bottom:13px;align-items:flex-end}.face{width:30px;height:30px;flex:none;background:#b6e9ff;border-radius:50%;display:grid;place-items:center;font-size:15px}.bubble{font-size:14px;line-height:1.55;border-radius:16px 16px 16px 4px;background:#fff;border:1px solid #d7eaf6;padding:12px 14px;max-width:82%;box-shadow:0 1px 4px #0d53770a}.message.me{justify-content:flex-end}.message.me .bubble{background:#daf5ff;border-color:#b4e8fc;border-radius:16px 16px 4px 16px}.message.me .face{display:none}.who{display:block;font-size:11px;font-weight:750;color:#59839b;margin-bottom:3px}
+.answer-area{padding:20px}.headingrow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:13px}.question{font-weight:800;font-size:15px}.badge{background:#fff3be;color:#765a04;padding:6px 10px;font-weight:800;border-radius:999px;font-size:12px;white-space:nowrap}.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choice{border:1px solid #cde4f1;text-align:left;background:white;border-radius:12px;padding:13px 14px;color:#2c4150;min-height:62px;line-height:1.42;transition:.15s}.choice:hover:not(:disabled){border-color:#47bff6;background:#edf9ff}.choice:disabled{opacity:1}.choice.selected.correct{background:#e6f9ef;border-color:#2dac75}.choice.selected.wrong{background:#fff0f1;border-color:#e47e89}.choice.show-correct{border-color:#32ac74;box-shadow:inset 0 0 0 1px #32ac74}.letter{font-weight:850;color:#1886bf;margin-right:6px}
+.feedback{margin-top:14px;border-radius:12px;padding:12px 14px;background:#e9faf2;border:1px solid #bee9d6;font-size:14px;line-height:1.55}.feedback.wrong{background:#fff4ed;border-color:#f1d2bb}.feedback strong{display:block;margin-bottom:3px}.buttons{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:17px}.btn{border-radius:12px;border:1px solid #c8dfea;padding:12px 18px;font-weight:750;background:#fff;color:#325a72}.btn.primary{background:#079ee3;border-color:#079ee3;color:#fff;box-shadow:0 3px 0 #0074ac}.btn.primary:hover{background:#008ecc}.note{font-size:12px;line-height:1.5;color:#637889;margin:17px 3px 0}
+.result{padding:35px 23px;text-align:center}.trophy{font-size:55px}.result h2{font-size:27px;margin:8px 0}.result .number{font-size:54px;font-weight:900;color:#047db9}.result p{color:#617785;line-height:1.6}.result .btn{margin:7px 4px}.history{margin-top:15px;padding:16px;background:#edf8ff;border:1px solid #d3e9f5;border-radius:13px;font-size:13px;line-height:1.7;text-align:left}.foot{padding:0 28px 20px;color:#6b8797;font-size:11px}
+@media(max-width:620px){.app{margin:0;border-radius:0;border:0}.hero{padding:22px 18px}.main{padding:16px 12px 22px}.panel{border-radius:14px}.scene{padding:14px 12px;gap:9px}.scene h2{font-size:14px}.scene-right{font-size:11px}.chat{padding:14px;min-height:175px}.bubble{font-size:13px;max-width:89%}.answer-area{padding:15px 12px}.choices{grid-template-columns:1fr}.choice{min-height:47px}.buttons{flex-wrap:wrap}.btn{flex:1}.foot{padding:0 14px 16px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hero"><div class="eyebrow">SMARTMATHPRO &nbsp; / &nbsp; ENGLISH LAB</div><h1>Conversation Simulator <span aria-hidden="true">&#128172;</span></h1><p class="subtitle">Choose the most natural reply in everyday English conversations. Practice context, tone, and polite expressions.</p></header>
+  <main class="main">
+    <div class="toolbar"><div class="tabs" role="tablist" aria-label="Game mode"><button class="tab active" id="practiceTab" type="button">Practice</button><button class="tab" id="challengeTab" type="button">Challenge</button></div><div class="best" id="best">Best score: <b>--</b></div></div>
+    <section class="panel" aria-label="English conversation exercise">
+      <div id="playArea">
+        <div class="scene"><div class="avatar" id="sceneIcon">&#9749;</div><div><h2 id="sceneTitle">At the cafe</h2><small id="sceneSubtitle">Respond appropriately</small></div><div class="scene-right" id="progressText">1 / 10</div></div>
+        <div class="track"><div class="fill" id="progressBar"></div></div>
+        <div class="chat" id="chat" aria-live="polite"></div>
+        <div class="answer-area"><div class="headingrow"><div class="question">What would you say?</div><span class="badge" id="scoreBadge">0 points</span></div><div class="choices" id="choices"></div><div id="feedbackHolder"></div><div class="buttons"><button type="button" class="btn" id="restartBtn">&#8635; Restart</button><button type="button" class="btn primary" id="nextBtn" hidden>Continue &#8594;</button></div></div>
+      </div>
+      <div id="results" class="result" hidden></div>
+    </section>
+    <p class="note">Practice: get a short explanation after each reply. Challenge: answer without hints and see your score at the end. High scores are saved in this browser only.</p>
+  </main>
+  <div class="foot">&#169; SmartMathPro | Demo interactive for upper-secondary English</div>
+</div>
+<script>
+'use strict';
+const scenarios = [
+ {title:'At the cafe',subtitle:'Ordering politely',icon:'\u2615',person:'Cashier',face:'\u{1F9D1}\u200D\u{1F373}',turns:[
+  {ask:'Good afternoon! What would you like to order?',choices:["I'd like a chicken sandwich, please.",'I liked a sandwich tomorrow.','The cafe is behind my school.','I ordered there last summer.'],correct:0,why:'"I\'d like ... , please" is a polite way to order food.'},
+  {ask:'Would you like anything to drink?',choices:['I went to drink it yesterday.','A glass of water, please.','My drink is in the classroom.','You would like something.'],correct:1,why:'A direct and polite response gives the drink you want.'}
+ ]},
+ {title:'Asking for directions',subtitle:'Finding your way',icon:'\u{1F5FA}\uFE0F',person:'Passerby',face:'\u{1F9D1}',turns:[
+  {ask:'Excuse me, could you tell me how to get to the museum?',choices:['No, I do not like history.','It closed yesterday.','Go straight and turn left at the traffic lights.','I have never met the guide.'],correct:2,why:'The question asks for directions, so reply with a route.'},
+  {ask:'Is it within walking distance?',choices:['Yes, it is about a ten-minute walk.','Yes, I walked last Monday.','It has a large parking lot.','No, I am walking with my friends.'],correct:0,why:'"Within walking distance" asks whether you can get there on foot.'}
+ ]},
+ {title:'School project',subtitle:'Making arrangements',icon:'\u{1F4DA}',person:'Classmate',face:'\u{1F469}\u200D\u{1F393}',turns:[
+  {ask:'Could you help me prepare the slides for our presentation?',choices:['The slides were blue last year.','Of course. Which part should I work on?','I can hardly hear the teacher.','Our classroom is on the third floor.'],correct:1,why:'Offer help and ask for details to continue the conversation.'},
+  {ask:'Can you send me your draft by six this evening?',choices:['Yes, I am six years old.','I sent it to the wrong school.','I usually study at six.','Sure, I will send it before six.'],correct:3,why:'A clear agreement should respond to the requested deadline.'}
+ ]},
+ {title:'Job interview',subtitle:'Formal and confident',icon:'\u{1F4BC}',person:'Interviewer',face:'\u{1F9D1}\u200D\u{1F4BC}',turns:[
+  {ask:'Why are you interested in this position?',choices:['Because this office has nice windows.','I do not know what this position is.','I enjoy solving problems and working with people.','I want you to answer that question.'],correct:2,why:'Give a relevant, professional reason showing your motivation.'},
+  {ask:'Could you give me an example of teamwork?',choices:['Certainly. I coordinated a project with four classmates.','Teamwork means that people work.','I never have to work with others.','My team is called Blue.'],correct:0,why:'Specific examples are more helpful than vague statements.'}
+ ]},
+ {title:'Apologizing and rescheduling',subtitle:'Showing understanding',icon:'\u{1F4C5}',person:'Friend',face:'\u{1F9D1}\u200D\u{1F91D}',turns:[
+  {ask:'I am sorry I missed our meeting yesterday.',choices:['Congratulations on your meeting!','That is okay. Thanks for letting me know.','Yesterday is always on a Tuesday.','You should not have meetings.'],correct:1,why:'Acknowledge the apology with understanding.'},
+  {ask:'Would it be possible to reschedule for Friday?',choices:['Yesterday was Friday.','I bought a new calendar.','Friday works for me. What time would suit you?','No, meetings have no time.'],correct:2,why:'Confirm the day and ask for a specific time.'}
+ ]}
+];
+const TOTAL=scenarios.reduce((n,s)=>n+s.turns.length,0), STORE='smp-conversation-simulator-v1';
+const $=id=>document.getElementById(id);
+let mode='practice',scene=0,turn=0,answered=false,chosen=-1,score=0,history=[];
+function readRecord(){try{const obj=JSON.parse(localStorage.getItem(STORE)||'{}');return {best:Number(obj.best)||0,runs:Array.isArray(obj.runs)?obj.runs:[]}}catch{return {best:0,runs:[]}}}
+function saveRecord(){try{let rec=readRecord();rec.best=Math.max(score,rec.best);rec.runs.unshift({score,mode,date:new Date().toLocaleDateString()});rec.runs=rec.runs.slice(0,5);localStorage.setItem(STORE,JSON.stringify(rec))}catch{}}
+function updateBest(){$('best').innerHTML='Best score: <b>'+readRecord().best+' / '+TOTAL*10+'</b>'}
+function position(){return scenarios.slice(0,scene).reduce((n,s)=>n+s.turns.length,0)+turn}
+function makeMessage(message,me=false,person=''){const row=document.createElement('div');row.className='message'+(me?' me':'');if(!me){const face=document.createElement('span');face.className='face';face.textContent=scenarios[scene].face;row.append(face)}const bubble=document.createElement('div');bubble.className='bubble';if(person){let label=document.createElement('span');label.className='who';label.textContent=person;bubble.append(label)}const span=document.createElement('span');span.textContent=message;bubble.append(span);row.append(bubble);return row}
+function refreshChat(){const box=$('chat');box.replaceChildren();const sc=scenarios[scene];for(let i=0;i<turn;i++){box.append(makeMessage(sc.turns[i].ask,false,sc.person));box.append(makeMessage(history[i],true))}box.append(makeMessage(sc.turns[turn].ask,false,sc.person));if(answered){box.append(makeMessage(sc.turns[turn].choices[chosen],true))}box.scrollTop=box.scrollHeight}
+function render(){const sc=scenarios[scene],q=sc.turns[turn],pos=position();$('sceneIcon').textContent=sc.icon;$('sceneTitle').textContent=sc.title;$('sceneSubtitle').textContent=sc.subtitle;$('progressText').textContent=(pos+1)+' / '+TOTAL;$('progressBar').style.width=(pos/TOTAL*100)+'%';$('scoreBadge').textContent=score+' points';$('choices').replaceChildren();
+ q.choices.forEach((option,i)=>{const b=document.createElement('button');b.type='button';b.className='choice';const letter=document.createElement('span');letter.className='letter';letter.textContent='ABCD'[i]+'.';b.append(letter,document.createTextNode(' '+option));b.addEventListener('click',()=>select(i));$('choices').append(b)});$('nextBtn').hidden=true;$('feedbackHolder').replaceChildren();refreshChat()}
+function select(i){if(answered)return;answered=true;chosen=i;const q=scenarios[scene].turns[turn];if(i===q.correct)score+=10;const buttons=[...$('choices').children];buttons.forEach((btn,index)=>{btn.disabled=true;if(index===i)btn.classList.add('selected',index===q.correct?'correct':'wrong');if(mode==='practice'&&index===q.correct&&i!==index)btn.classList.add('show-correct')});$('scoreBadge').textContent=score+' points';
+ if(mode==='practice'){const fb=document.createElement('div');fb.className='feedback'+(i===q.correct?'':' wrong');const heading=document.createElement('strong');heading.textContent=i===q.correct?'Correct!':'Not quite. Try to focus on the situation.';const body=document.createElement('span');body.textContent=(i===q.correct?'':'Best response: '+q.choices[q.correct]+'  ')+q.why;fb.append(heading,body);$('feedbackHolder').append(fb)}else{const fb=document.createElement('div');fb.className='feedback';fb.textContent='Answer saved. Continue to the next message.';$('feedbackHolder').append(fb)}$('nextBtn').hidden=false;$('nextBtn').textContent=position()===TOTAL-1?'See results \u2192':'Next \u2192';refreshChat()}
+function next(){if(!answered)return;history[turn]=scenarios[scene].turns[turn].choices[chosen];if(turn+1<scenarios[scene].turns.length){turn++}else if(scene+1<scenarios.length){scene++;turn=0;history=[]}else{finish();return}answered=false;chosen=-1;render()}
+function finish(){saveRecord();updateBest();$('playArea').hidden=true;$('results').hidden=false;const rec=readRecord();$('results').innerHTML='';const trophy=document.createElement('div');trophy.className='trophy';trophy.textContent='\u{1F3C6}';const title=document.createElement('h2');title.textContent='Great work!';const num=document.createElement('div');num.className='number';num.textContent=score+' / '+TOTAL*10;const detail=document.createElement('p');detail.textContent='You answered '+score/10+' of '+TOTAL+' conversations correctly in '+(mode==='practice'?'Practice':'Challenge')+' mode.';const restart=document.createElement('button');restart.className='btn primary';restart.textContent='Play again';restart.onclick=reset;const another=document.createElement('button');another.className='btn';another.textContent=mode==='practice'?'Try Challenge':'Try Practice';another.onclick=()=>setMode(mode==='practice'?'challenge':'practice');const hist=document.createElement('div');hist.className='history';hist.innerHTML='<b>Recent scores (this browser)</b><br>'+rec.runs.map(r=>r.mode+' \u00b7 '+r.score+'/'+TOTAL*10+' \u00b7 '+r.date).join('<br>');$('results').append(trophy,title,num,detail,restart,another,hist)}
+function reset(){scene=0;turn=0;answered=false;chosen=-1;score=0;history=[];$('playArea').hidden=false;$('results').hidden=true;render()}
+function setMode(m){mode=m;$('practiceTab').classList.toggle('active',m==='practice');$('challengeTab').classList.toggle('active',m==='challenge');reset()}
+$('practiceTab').addEventListener('click',()=>setMode('practice'));
+$('challengeTab').addEventListener('click',()=>setMode('challenge'));
+$('restartBtn').addEventListener('click',reset);
+$('nextBtn').addEventListener('click',next);
+updateBest();reset();
+</script>
+</body>
+</html>
